@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador Regressivo - Formatura</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container-app">
+        <div class="blur-glow glow-1"></div>
+        <div class="blur-glow glow-2"></div>
+
+        <div class="relogio-topo">
+            <span class="dot-status"></span>
+            <span id="relogio-texto" class="relogio-texto">00:00:00</span>
+        </div>
+
+        <main class="card-principal">
+            <p class="subtitulo">CONTAGEM REGRESSIVA</p>
+            <h1 className="titulo" style="font-size: 2.2rem; font-weight: 800; margin: 0 0 40px 0; background: linear-gradient(to right, #ffffff, #93c5fd); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Fim do Semestre & Rumo à Formatura</h1>
+            
+            <div class="grid-contador">
+                <div class="bloco-tempo">
+                    <div id="dias" class="numero">00</div>
+                    <div class="label">DIAS</div>
+                </div>
+                
+                <div class="bloco-tempo">
+                    <div id="horas" class="numero">00</div>
+                    <div class="label">HORAS</div>
+                </div>
+
+                <div class="bloco-tempo">
+                    <div id="minutos" class="numero">00</div>
+                    <div class="label">MINUTOS</div>
+                </div>
+
+                <div class="bloco-tempo destaque-segundos">
+                    <div id="segundos" class="numero">00</div>
+                    <div class="label">SEGUNDOS</div>
+                </div>
+            </div>
+
+            <div class="footer-card">
+                <p>O esforço de hoje é a conquista de amanhã. 🎓</p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const dataAlvo = new Date(2027, 5, 20, 19, 0, 0).getTime();
+
+        setInterval(() => {
+            const agora = new Date();
+            
+            document.getElementById('relogio-texto').innerText = agora.toLocaleTimeString('pt-BR');
+
+            const diferenca = dataAlvo - agora.getTime();
+
+            if (diferenca <= 0) {
+                document.getElementById('dias').innerText = '00';
+                document.getElementById('horas').innerText = '00';
+                document.getElementById('minutos').innerText = '00';
+                document.getElementById('segundos').innerText = '00';
+            } else {
+                const d = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diferenca % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((diferenca % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((diferenca % (1000 * 60)) / 1000);
+
+                document.getElementById('dias').innerText = String(d).padStart(2, '0');
+                document.getElementById('horas').innerText = String(h).padStart(2, '0');
+                document.getElementById('minutos').innerText = String(m).padStart(2, '0');
+                document.getElementById('segundos').innerText = String(s).padStart(2, '0');
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
